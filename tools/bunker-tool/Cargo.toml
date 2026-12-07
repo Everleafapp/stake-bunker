@@ -1,0 +1,15 @@
+[package]
+name = "bunker-tool"
+description = "Off-chain helper for the Stake Bunker: keys, addresses and signed instruction data"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+stake-bunker = { path = "../../programs/stake-bunker", features = ["no-entrypoint"] }
+leaf-wots = { workspace = true, features = ["signer"] }
+solana-program = "=4.0.0"
+hex = "=0.4.3"
