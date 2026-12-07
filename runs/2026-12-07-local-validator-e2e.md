@@ -22,3 +22,9 @@ same day) turned off so the validator matches mainnet. Throwaway keys and WOTS s
 | recipient balance | 2 SOL; the would-be thief's address: 0 |
 
 Result: PASS. Nothing was sent to any public cluster.
+
+## Second run: fresh clone
+
+The pre-push check the same day: fresh clone, `cargo fmt --check`, clippy with `-D warnings`, 14 Rust tests, 6 client
+tests, the same build hash (`03b8f3da…83e6`) and the same end to end: PASS. Execute used 14,196 CU this time (13,690
+in the first run; the steps and sizes were otherwise the same).

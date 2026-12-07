@@ -44,7 +44,7 @@ the delay) at least one delay before then.
 | | |
 |---|---|
 | Signed approval (withdraw) | one 2,830-byte v1 transaction (SIMD-0385) |
-| Execute (stake Withdraw by CPI, bunker as custodian) | 13,690 CU |
+| Execute (stake Withdraw by CPI, bunker as custodian) | 13,690 and 14,196 CU in two runs |
 | Withdrawer key alone, lockup in force | refused by the stake program |
 | End to end: lock, refuse, approve, cancel, refusals, withdraw | PASS, [runs/2026-12-07-local-validator-e2e.md](runs/2026-12-07-local-validator-e2e.md) |
 | Two clean builds | same SHA-256, [runs/2026-12-07-reproducible-build.md](runs/2026-12-07-reproducible-build.md) |
