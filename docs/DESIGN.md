@@ -93,7 +93,8 @@ Signed digest (`digest.rs`):
               || leaf || expires_at || payload)
 
 Instructions (`instruction.rs`): 0 Init, 1 Signed (leaf, expiry, 2,528-byte proof, action), 2 Execute. A Signed
-instruction is about 2.7 KB, so it is sent as a v1 transaction (SIMD-0385, up to 4,096 bytes); see the run in `runs/`.
+instruction carries 2,614 bytes of data for a withdrawal approval, more than a legacy transaction's 1,232 bytes, so it is
+sent as a v1 transaction (SIMD-0385, up to 4,096 bytes): 2,830 bytes in the recorded run in `runs/`.
 
 ## 7. Putting a stake account under a bunker
 
