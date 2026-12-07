@@ -18,7 +18,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { randomBytes } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { Connection, Keypair, LAMPORTS_PER_SOL, PublicKey, SystemProgram, Transaction, TransactionInstruction, sendAndConfirmTransaction } from "@solana/web3.js";
+import { ComputeBudgetProgram, Connection, Keypair, LAMPORTS_PER_SOL, PublicKey, SystemProgram, Transaction, TransactionInstruction, sendAndConfirmTransaction } from "@solana/web3.js";
 import { STAKE_SIZE, checkStake, createLockedTx, executeWithdrawIx, withdrawIx } from "../src/bunker.mjs";
 import { v1Wire } from "./v1.mjs";
 
@@ -48,8 +48,11 @@ const note = (k, v) => {
 };
 const tool = (...a) => JSON.parse(execFileSync(join(ROOT, "target/release/bunker-tool"), a, { encoding: "utf8" }));
 
+let nonce = 0;
+/** Legacy send. A varying compute-unit limit keeps repeated identical instructions distinct transactions. */
 async function send(ixs, signers) {
-  return sendAndConfirmTransaction(conn, new Transaction().add(...ixs), signers, { commitment: "confirmed" });
+  const cu = ComputeBudgetProgram.setComputeUnitLimit({ units: 400_000 + nonce++ });
+  return sendAndConfirmTransaction(conn, new Transaction().add(cu, ...ixs), signers, { commitment: "confirmed" });
 }
 
 async function sendV1(ixs, signers) {
