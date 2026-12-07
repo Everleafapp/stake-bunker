@@ -1,0 +1,15 @@
+# Build output
+/target/
+**/node_modules/
+*.log
+.DS_Store
+
+# Keys and secrets: never commit any of these. Solana keypairs are JSON arrays of 64 bytes.
+*.json
+!client/package.json
+!client/package-lock.json
+!runs/*.json
+.keys/
+*.seed
+.env
+.env.*
