@@ -1,0 +1,21 @@
+{
+  "name": "stake-bunker-client",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Builds unsigned Stake Bunker transactions and checks a stake account's lockup, read-only",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "bin": {
+    "stake-bunker": "src/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "e2e": "node e2e/run.mjs"
+  },
+  "dependencies": {
+    "@solana/web3.js": "1.98.4"
+  }
+}
